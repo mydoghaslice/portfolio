@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajay's portfolio</title>
+<meta name="description" content="Ajay, cyber and coding specialist. Open the lock, then try the security tools: packet inspector, hash identifier, header scanner and port scanner.">
+<meta property="og:title" content="Ajay's portfolio">
+<meta property="og:description" content="Cyber and coding specialist. Open the lock, then try the security tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ajaycarsan.me/">
+<meta property="og:image" content="https://ajaycarsan.me/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ajay, cyber and coding specialist, with a cutaway lock and its key">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ajaycarsan.me/">
+<meta name="theme-color" content="#ffb70f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<nav aria-label="Main">
+  <a href="#projects">Projects</a>
+  <a href="#toolkit">Toolkit</a>
+  <a href="#about">About</a>
+  <a href="#certifications">Certs</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section class="stage" id="top">
+    <div class="pin">
+      <div class="grid" aria-hidden="true"></div>
+      <h1 class="name"></h1>
+      <img class="fallback" src="assets/img/lock.png" alt="Cutaway of a lock with five pins and its key" hidden>
+      <canvas id="bench" aria-hidden="true"></canvas>
+      <div id="labels"></div>
+      <p class="tagline"></p>
+      <p class="hint">Drag to turn it. Scroll to unlock it.</p>
+      <div class="benchinfo">
+        <h2></h2>
+        <p></p>
+        <dl></dl>
+      </div>
+    </div>
+  </section>
+
+  <div id="projects">
+    <section class="panel packets" aria-labelledby="t-packets">
+      <canvas id="packets" aria-hidden="true"></canvas>
+      <div class="copy" data-project="packets"></div>
+      <div class="controls">
+        <fieldset id="proto"><legend>Protocol</legend></fieldset>
+        <fieldset id="port"><legend>Port</legend></fieldset>
+        <p class="filter">Filter: <code id="bpf">none</code></p>
+      </div>
+      <div class="log"><table><thead><tr><th>Protocol</th><th>Source</th><th>Destination</th></tr></thead><tbody id="log"></tbody></table>
+      <p class="note">Simulated traffic. The real tool reads live packets.</p></div>
+    </section>
+
+    <section class="panel hash" aria-labelledby="t-hash">
+      <div class="copy" data-project="hash"></div>
+      <div class="hashdemo">
+        <label for="hashin">Paste a hash, or try one of these</label>
+        <div class="samples" id="samples"></div>
+        <textarea id="hashin" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <p class="result" id="hashout" aria-live="polite"></p>
+        <p class="note">Nothing you type leaves this page.</p>
+      </div>
+    </section>
+
+    <section class="panel headers" aria-labelledby="t-headers">
+      <div>
+        <div class="copy" data-project="headers"></div>
+        <div class="headin">
+          <label for="headtext">Edit these response headers, or load a set</label>
+          <div class="samples" id="headsets"></div>
+          <textarea id="headtext" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <p class="note">The real tool fetches a site itself. Here you supply the headers.</p>
+        </div>
+      </div>
+      <div class="grades">
+        <div class="scores" aria-live="polite">
+          <p><strong id="gotpct"></strong>of security headers present</p>
+          <p><strong id="goodpct"></strong>of those have a good value</p>
+        </div>
+        <ul id="gradelist"></ul>
+      </div>
+    </section>
+
+    <section class="panel ports" aria-labelledby="t-ports">
+      <div class="copy" data-project="ports"></div>
+      <div class="scanctl">
+        <button id="scan" type="button">Run the scan</button>
+        <p id="scanout" role="status">1024 ports waiting.</p>
+      </div>
+      <canvas id="ports" aria-hidden="true"></canvas>
+      <p class="note">Simulated against a made-up machine. No real host is contacted.</p>
+    </section>
+
+    <section class="panel forus" aria-labelledby="t-forus">
+      <div class="copy" data-project="forus"></div>
+      <div class="videos" id="videos"></div>
+    </section>
+
+    <section class="more" id="morebox" aria-labelledby="t-more">
+      <h2 id="t-more" class="wide">Also built</h2>
+      <ul id="more"></ul>
+    </section>
+  </div>
+
+  <section class="toolkit" id="toolkit" aria-labelledby="t-toolkit">
+    <h2 id="t-toolkit">Toolkit</h2>
+    <ul id="tools"></ul>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="t-about">
+    <h2 id="t-about" class="wide">About</h2>
+    <div id="aboutcopy"></div>
+  </section>
+
+  <section class="certs" id="certifications" aria-labelledby="t-certs">
+    <h2 id="t-certs" class="wide">Certifications</h2>
+    <ul id="certlist"></ul>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="t-contact">
+    <h2 id="t-contact" class="wide">Say hello</h2>
+    <ul id="links"></ul>
+    <p class="foot"><a href="#top">Back to the top</a></p>
+  </section>
+</main>
+
+<p class="draft" hidden>Draft copy</p>
+<noscript><p style="padding:2rem">This portfolio needs JavaScript to show its projects.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/demos.js"></script>
+<script type="module" src="js/lock.js" onerror="flatBench()"></script>
+</body>
+</html>
