@@ -1,7 +1,7 @@
 /* The four playable projects. Each follows the rules of the original program. */
 (() => {
   const $ = s => document.querySelector(s);
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = window.calm;
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
   function canvas(c) {

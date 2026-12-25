@@ -19,6 +19,14 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>
+/* Motion is off when the visitor's device asks for less of it, unless they pressed "Play animations". */
+window.lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.playAnyway = false;
+try { playAnyway = localStorage.getItem("motion") === "on"; } catch (e) {}
+window.calm = lessMotion && !playAnyway;
+document.documentElement.classList.toggle("calm", calm);
+</script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -41,6 +49,7 @@
       <div id="labels"></div>
       <p class="tagline"></p>
       <p class="hint">Drag to turn it. Scroll to unlock it.</p>
+      <button class="motion" type="button" hidden></button>
       <div class="benchinfo">
         <h2></h2>
         <p></p>
@@ -127,6 +136,17 @@
   <section class="certs" id="certifications" aria-labelledby="t-certs">
     <h2 id="t-certs" class="wide">Certifications</h2>
     <ul id="certlist"></ul>
+  </section>
+
+  <section class="next" id="next" aria-labelledby="t-next">
+    <h2 id="t-next" class="wide"></h2>
+    <p id="nexttext"></p>
+    <!-- a key that is only half cut -->
+    <svg viewBox="0 0 900 220" aria-hidden="true">
+      <path class="cut" d="M276 60H262V44H226A104 104 0 1 0 226 176H262V160H500V100L470 60L440 60L416 96H400L376 60H352L322 112H306L276 60"/>
+      <path class="todo" d="M500 100L526 60H536L562 92H578L604 60H634L664 118H680L710 60H740L764 100H780L804 60L870 118L828 160H500"/>
+      <circle class="hole" cx="112" cy="110" r="30"/>
+    </svg>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="t-contact">

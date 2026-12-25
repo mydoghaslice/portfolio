@@ -5,7 +5,7 @@ import * as T from "../vendor/three.module.min.js";
 
 const $ = s => document.querySelector(s);
 const canvas = $("#bench"), pin = $(".pin"), stage = $(".stage"), labels = $("#labels");
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = window.calm;
 const BLUE = 0x2f3bd0, WHITE = 0xf4f5ff, RED = 0xef431f, INK = 0x12133a;
 
 const R = 47, SHEAR = 46, TOP = 138, COIL = 60, REST = -20, PEAK = 20, LEN = 256, OUT = -225;

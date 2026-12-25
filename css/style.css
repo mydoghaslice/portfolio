@@ -59,9 +59,14 @@ nav a:hover,nav a.on{color:var(--sun)}
 .apart .benchinfo{visibility:visible}
 .benchinfo h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:16px}
 .benchinfo dl{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
-.benchinfo dl div{max-width:125px}
+.benchinfo dl div{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center}
 .benchinfo dt{font:900 32px/1 var(--display);font-stretch:75%;color:var(--blue)}
-.benchinfo dd{font-size:15px;line-height:1.25;margin-top:5px}
+.benchinfo dd{grid-column:1/-1;font-size:15px;line-height:1.25;margin-top:5px}
+.benchinfo dd.now{grid-column:2;margin:0;font-weight:600;white-space:nowrap}
+.now::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--red);animation:live 1.8s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 #ef431f99}70%,100%{box-shadow:0 0 0 9px #ef431f00}}
+
+.motion{position:absolute;left:14px;top:14px;font-size:16px;min-height:44px}
 
 /* no 3D available */
 .flat.stage{height:auto}
@@ -144,7 +149,7 @@ textarea{display:block;width:100%;border:0;border-radius:8px;background:#fff;col
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;outline:2px solid #f2e8cf40;outline-offset:-2px}
 .videos figcaption{font:800 26px/1.1 var(--display);font-stretch:80%;margin-top:14px}
 
-section.more,.toolkit,.about,.certs,.contact{padding:clamp(80px,13vh,150px) var(--gut);overflow:clip}
+section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px) var(--gut);overflow:clip}
 .more{background:var(--white)}
 .more ul{margin-top:clamp(30px,6vh,64px)}
 .more li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2fr);gap:8px 32px;padding:22px 0;border-top:2px solid var(--ink);align-items:baseline}
@@ -173,6 +178,14 @@ section.more,.toolkit,.about,.certs,.contact{padding:clamp(80px,13vh,150px) var(
 .certs .who{font-weight:600;color:var(--sun)}
 .certs li.empty{background:none;color:var(--ink);outline:3px dashed var(--deep);outline-offset:-3px}
 
+.next{background:var(--sun)}
+.next p{margin-top:22px;max-width:34ch;font-size:clamp(21px,2.1vw,30px);line-height:1.35}
+.next svg{display:block;width:min(900px,100%);margin:clamp(36px,7vh,72px) 0 0 auto;overflow:visible;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.next .cut{fill:#fff}
+.next .hole{fill:var(--sun)}
+.next .todo{fill:none;stroke-dasharray:12 11;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-46}}
+
 .contact{background:var(--deep);color:#fff;min-height:82vh;display:flex;flex-direction:column}
 .contact .wide{align-self:flex-start;font-size:clamp(56px,13vw,220px);color:var(--sun)}
 .contact ul{margin:44px 0 auto;font:800 clamp(26px,3.6vw,54px)/1.25 var(--display);font-stretch:80%}
@@ -189,17 +202,22 @@ section.more,.toolkit,.about,.certs,.contact{padding:clamp(80px,13vh,150px) var(
   .benchinfo{top:72px}
   .benchinfo h2{font-size:34px;margin-bottom:10px}
   .benchinfo p{font-size:16px;line-height:1.4}
-  .benchinfo dl{margin-top:12px;gap:8px 18px}.benchinfo dt{font-size:24px}.benchinfo dd{font-size:14px}.benchinfo dl div{max-width:95px}
+  .benchinfo dl{margin-top:12px;gap:8px 16px}.benchinfo dt{font-size:24px}.benchinfo dd{font-size:14px}.benchinfo dl div{column-gap:6px}
   .packets{display:flex;flex-direction:column}
   .packets .controls{margin-top:190px;align-self:stretch}
   .packets .log{align-self:stretch;overflow-x:auto}
   table{font-size:14px}th,td{padding-right:8px}
   textarea{min-height:118px;padding:16px}
   .hint{bottom:64px}
+  .pin:has(.motion:not([hidden])) :is(.tagline,.hint){bottom:74px}
+  .motion{left:auto;right:14px;top:auto;bottom:14px}
   .forus{min-height:0}
   .headers{display:block}.grades{margin-top:36px}.scores{gap:18px}
   .ports{display:block}.ports>*+*{margin-top:26px}
   .more li{grid-template-columns:1fr}
+}
+@media(max-width:374px){
+  .benchinfo dl{gap:8px 7px}.benchinfo dl div{column-gap:5px}
 }
 @media(max-height:480px) and (orientation:landscape){
   .benchinfo{width:44%;top:66px}
@@ -207,7 +225,5 @@ section.more,.toolkit,.about,.certs,.contact{padding:clamp(80px,13vh,150px) var(
   .benchinfo p{font-size:15px;line-height:1.35}
   .hint{bottom:18px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
+.calm{scroll-behavior:auto}
+.calm *,.calm *::before{transition:none!important;animation:none!important}

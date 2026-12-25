@@ -13,7 +13,16 @@
     ["#bench", "#labels", ".hint", ".grid"].forEach(s => $(s).hidden = true);
     $(".fallback").hidden = false;
   };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = window.calm;
+
+  // ---------- animation switch, only for devices that ask for less motion ----------
+  const motion = $(".motion");
+  motion.hidden = !window.lessMotion;
+  motion.textContent = calm ? "Play animations" : "Stop animations";
+  motion.onclick = () => {
+    try { localStorage.setItem("motion", calm ? "on" : "off"); } catch (e) { return; }
+    location.reload();
+  };
 
   // ---------- hero copy ----------
   const name = $(".name");
@@ -23,11 +32,14 @@
   $(".tagline").textContent = S.tagline;
   $(".benchinfo h2").textContent = S.lock.title;
   $(".benchinfo p").textContent = S.lock.text;
+  const doing = S.inProgress || {};
   $(".benchinfo dl").append(...[ // counted from content.js, so they are always right
-    [Object.keys(S.projects).filter(k => k !== "forus").length, "security tools"],
-    [S.projects.forus ? S.projects.forus.videos.length : 0, "YouTube videos"],
-    [S.certifications.length, "certificates"]].filter(f => f[0]).map(([n, t]) =>
-    el("div", {}, el("dt", { textContent: n }), el("dd", { textContent: t }))));
+    [Object.keys(S.projects).filter(k => k !== "forus").length, "security tools", doing.tools],
+    [S.projects.forus ? S.projects.forus.videos.length : 0, "YouTube videos", doing.videos],
+    [S.certifications.length, "certificates", doing.certificates]].filter(f => f[0]).map(([n, t, now]) =>
+    el("div", {}, el("dt", { textContent: n }),
+      now ? el("dd", { className: "now", textContent: (now === true ? "" : now + " ") + "in progress" }) : null,
+      el("dd", { textContent: t }))));
 
   // ---------- projects ----------
   const out = link => link && link.url
@@ -53,6 +65,11 @@
   $("#tools").append(...S.toolkit.map(t => el("li", {},
     el("strong", { textContent: t.name }), el("span", { textContent: t.used }))));
   $("#aboutcopy").append(...S.about.map(t => el("p", { textContent: t })));
+
+  const next = S.next || {};
+  $("#next").hidden = !next.title;
+  $("#t-next").textContent = next.title || "";
+  $("#nexttext").textContent = next.text || "";
 
   // ---------- certifications and contact: hidden when empty and live ----------
   const hide = id => {

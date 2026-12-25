@@ -10,11 +10,11 @@ window.SITE = {
   draft: false,
 
   name: "Ajay",
-  tagline: "Cyber and coding specialist. I build tools to see how things break.",
+  tagline: "Cyber and coding specialist",
 
   about: [
-    "I'm a cyber and coding specialist. I learn how something works by writing my own version of the tool: so far a port scanner, a packet inspector, a hash identifier and a header scanner.",
-    "I also run Forus, a YouTube channel that explains cybersecurity to people just starting out."
+    "I'm a cyber and coding specialist. I've developed my skills through projects and certifications.",
+    "I also run Forus, a YouTube channel that explains cybersecurity to people just starting out to not only educate but reinforce concepts for myself."
   ],
 
   /* { name, issuer, date, detail, link: "https://..." }  (date, detail and link are optional) */
@@ -33,8 +33,18 @@ window.SITE = {
 
   /* Shown beside the lock once it opens */
   lock: {
-    title: "One wrong pin and it stays shut",
-    text: "The right key lifts all five pins to the same line, and only then does the lock turn. Computer security is full of checks like that. My tools look at them one at a time: open ports, weak headers, hashes and packets."
+    title: "Application based learning",
+    text: "The combination of knowledge from programs and certifications coupled with the application from projects help me learn skills that can translate well into the future."
+  },
+
+  /* The pulsing "in progress" note beside each count next to the lock.
+     true shows "in progress", a number such as 2 shows "2 in progress", false hides it. */
+  inProgress: { tools: true, videos: true, certificates: true },
+
+  /* The section just above "Say hello". Delete the title to hide it. */
+  next: {
+    title: "More to come",
+    text: "New projects, videos and certifications are in progress."
   },
 
   /* The large projects. Each one has its own interactive demo.
