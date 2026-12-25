@@ -165,7 +165,9 @@ section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px
 .toolkit li span{flex:1 1 220px;max-width:34ch}
 
 .about{background:var(--sun)}
-#aboutcopy{margin:clamp(28px,6vh,60px) 0 0 auto;width:min(760px,100%)}
+.aboutrow{display:flex;gap:clamp(32px,6vw,96px);align-items:center;justify-content:space-between;margin-top:clamp(28px,6vh,60px)}
+.me{flex:0 1 400px;width:400px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+#aboutcopy{flex:0 1 760px;margin-left:auto}
 #aboutcopy p{font-size:clamp(21px,2.1vw,30px);line-height:1.35}
 #aboutcopy p+p{margin-top:1em}
 
@@ -215,6 +217,9 @@ section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px
   .headers{display:block}.grades{margin-top:36px}.scores{gap:18px}
   .ports{display:block}.ports>*+*{margin-top:26px}
   .more li{grid-template-columns:1fr}
+  .aboutrow{flex-direction:column;align-items:flex-start}
+  .me{flex:none;width:min(400px,100%)}
+  #aboutcopy{flex:none;margin:0}
 }
 @media(max-width:374px){
   .benchinfo dl{gap:8px 7px}.benchinfo dl div{column-gap:5px}

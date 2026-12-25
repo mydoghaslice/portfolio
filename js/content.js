@@ -13,9 +13,16 @@ window.SITE = {
   tagline: "Cyber and coding specialist",
 
   about: [
-    "I'm a cyber and coding specialist. I've developed my skills through projects and certifications.",
-    "I also run Forus, a YouTube channel that explains cybersecurity to people just starting out to not only educate but reinforce concepts for myself."
+    "I'm a cyber and coding specialist. I've developed my skills through projects and certifications. I run the Youtube channel Forus that does cybersecurity content as well.",
+    "Other than this though I'm an IB student who is interested in anything related to tech and I love being active as I run, swim, and play sports."
   ],
+
+  /* The photo beside the About text. "alt" describes it for people who can't see it.
+     Delete the image path to hide it. */
+  photo: {
+    image: "assets/img/about.jpg",
+    alt: "Smiling in the stands at a soccer match, wearing a black and light blue scarf"
+  },
 
   /* { name, issuer, date, detail, link: "https://..." }  (date, detail and link are optional) */
   certifications: [

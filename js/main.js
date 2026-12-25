@@ -64,6 +64,8 @@
     el("p", { textContent: m.text }), el("p", { textContent: m.made }))));
   $("#tools").append(...S.toolkit.map(t => el("li", {},
     el("strong", { textContent: t.name }), el("span", { textContent: t.used }))));
+  if (S.photo && S.photo.image) $("#aboutcopy").before(
+    el("img", { className: "me", src: S.photo.image, alt: S.photo.alt || "", loading: "lazy", width: 880, height: 1100 }));
   $("#aboutcopy").append(...S.about.map(t => el("p", { textContent: t })));
 
   const next = S.next || {};
