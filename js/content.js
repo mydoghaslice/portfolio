@@ -61,7 +61,8 @@ window.SITE = {
       title: "Packet inspector",
       date: "July 2026",
       made: "Python, Scapy",
-      text: "Captures raw packets, works out the protocol, addresses and ports, and prints each one. Filters narrow it to one protocol, host or port."
+      text: "Captures raw packets, works out the protocol, addresses and ports, and prints each one. Filters narrow it to one protocol, host or port.",
+      link: { label: "View on GitHub", url: "https://github.com/mydoghaslice/packet-inspector" }
     },
     hash: {
       title: "HASHID",
@@ -81,7 +82,8 @@ window.SITE = {
       title: "Port scanner",
       date: "March 2026",
       made: "Python sockets, threading",
-      text: "Knocks on every port from 1 to 1024 at once, one thread each, and reports the ones that answer. I wrote it to learn how scanning works."
+      text: "Knocks on every port from 1 to 1024 at once, one thread each, and reports the ones that answer. I wrote it to learn how scanning works.",
+      link: { label: "View on GitHub", url: "https://github.com/mydoghaslice/port-scanner" }
     },
     forus: {
       title: "Forus",
