@@ -147,9 +147,9 @@ textarea{display:block;width:100%;border:0;border-radius:8px;background:#fff;col
 .videos{display:flex;gap:18px;overflow-x:auto;padding:4px var(--gut) 18px 4px;scroll-snap-type:x proximity;scrollbar-color:var(--cream) transparent}
 .videos figure{margin:0;flex:0 0 min(620px,78vw);scroll-snap-align:start}
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;outline:2px solid #f2e8cf40;outline-offset:-2px}
-.videos figcaption{font:800 26px/1.1 var(--display);font-stretch:80%;margin-top:14px}
+.videos figcaption,.newlist figcaption{font:800 26px/1.1 var(--display);font-stretch:80%;margin-top:14px}
 
-section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px) var(--gut);overflow:clip}
+section.more,.toolkit,.about,.certs,.fresh,.next,.contact{padding:clamp(80px,13vh,150px) var(--gut);overflow:clip}
 .more{background:var(--white)}
 .more ul{margin-top:clamp(30px,6vh,64px)}
 .more li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2fr);gap:8px 32px;padding:22px 0;border-top:2px solid var(--ink);align-items:baseline}
@@ -179,6 +179,15 @@ section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px
 .certs li p+p{margin-top:8px}
 .certs .who{font-weight:600;color:var(--sun)}
 .certs li.empty{background:none;color:var(--ink);outline:3px dashed var(--deep);outline-offset:-3px}
+
+.fresh{background:var(--forest);color:var(--cream)}
+.fresh .copy{margin-top:22px}
+/* widths follow the picture shapes, so all three end up the same height */
+.newlist{display:flex;flex-wrap:wrap;gap:28px 18px;max-width:1240px;margin-top:clamp(28px,6vh,60px)}
+.newlist figure{margin:0;flex:16 1 0}
+.newlist .short{flex-grow:5.0625}
+.newlist img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;outline:2px solid #f2e8cf40;outline-offset:-2px}
+.newlist .short img{aspect-ratio:9/16}
 
 .next{background:var(--sun)}
 .next p{margin-top:22px;max-width:34ch;font-size:clamp(21px,2.1vw,30px);line-height:1.35}
@@ -214,6 +223,9 @@ section.more,.toolkit,.about,.certs,.next,.contact{padding:clamp(80px,13vh,150px
   .pin:has(.motion:not([hidden])) :is(.tagline,.hint){bottom:74px}
   .motion{left:auto;right:14px;top:auto;bottom:14px}
   .forus{min-height:0}
+  .newlist figure{flex:1 1 100%}
+  .newlist .short{flex:1 1 0}
+  .newlist figcaption{font-size:22px}
   .headers{display:block}.grades{margin-top:36px}.scores{gap:18px}
   .ports{display:block}.ports>*+*{margin-top:26px}
   .more li{grid-template-columns:1fr}

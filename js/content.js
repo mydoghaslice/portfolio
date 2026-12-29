@@ -48,6 +48,21 @@ window.SITE = {
      true shows "in progress", a number such as 2 shows "2 in progress", false hides it. */
   inProgress: { tools: true, videos: true, certificates: true },
 
+  /* "New on Forus", just above "More to come". Delete the videos to hide it.
+     Use short: true for a Short, so its picture is cropped to the tall middle part.
+     Pictures come from YouTube: https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg */
+  newVideos: {
+    title: "New on Forus",
+    text: "New videos were recently uploaded to Forus, my YouTube channel.",
+    date: "December 2026",
+    link: { label: "Visit the channel", url: "https://www.youtube.com/@forus4life" },
+    videos: [
+      { title: "How Information Travels on the Internet", image: "https://i.ytimg.com/vi/6a0w4eo4_Xo/maxresdefault.jpg", url: "https://www.youtube.com/watch?v=6a0w4eo4_Xo" },
+      { title: "The Three Way Handshake", short: true, image: "https://i.ytimg.com/vi/IHWq8YoCOG4/maxresdefault.jpg", url: "https://www.youtube.com/shorts/IHWq8YoCOG4" },
+      { title: "What is UDP?", short: true, image: "https://i.ytimg.com/vi/VUQR5l8Si4M/maxresdefault.jpg", url: "https://www.youtube.com/shorts/VUQR5l8Si4M" }
+    ]
+  },
+
   /* The section just above "Say hello". Delete the title to hide it. */
   next: {
     title: "More to come",
@@ -91,6 +106,7 @@ window.SITE = {
       text: "I explain cybersecurity for early learners, in animated videos and Shorts hosted by one hand-drawn character.",
       link: { label: "Visit the channel", url: "https://www.youtube.com/@forus4life" },
       videos: [
+        { title: "How Information Travels on the Internet", image: "https://i.ytimg.com/vi/6a0w4eo4_Xo/maxresdefault.jpg", url: "https://www.youtube.com/watch?v=6a0w4eo4_Xo" },
         { title: "What is Cybersecurity?", image: "assets/img/forus-intro.jpg", url: "https://www.youtube.com/watch?v=FQT_ghmz3i8" },
         { title: "Blue vs Red Teaming", image: "assets/img/forus-teams.jpg", url: "https://www.youtube.com/watch?v=VJvMx-9b_Rs" },
         { title: "Virtualization", image: "assets/img/forus-vm.jpg", url: "https://www.youtube.com/watch?v=0tUPMtIbSv0" },

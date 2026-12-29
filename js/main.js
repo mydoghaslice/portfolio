@@ -53,11 +53,12 @@
       el("p", { className: "made", textContent: p.made + (p.date ? ". " + p.date + "." : "") }));
     const a = out(p.link); if (a) box.append(a);
   });
-  if (S.projects.forus) $("#videos").append(...S.projects.forus.videos.map(v => {
+  const video = v => {
     const img = el("img", { src: v.image, alt: "", loading: "lazy", width: 1280, height: 720 });
-    return el("figure", {}, v.url ? el("a", { href: v.url, ariaLabel: "Watch " + v.title, rel: "noopener", target: "_blank" }, img) : img,
+    return el("figure", { className: v.short ? "short" : "" }, v.url ? el("a", { href: v.url, ariaLabel: "Watch " + v.title, rel: "noopener", target: "_blank" }, img) : img,
       el("figcaption", { textContent: v.title }));
-  }));
+  };
+  if (S.projects.forus) $("#videos").append(...S.projects.forus.videos.map(video));
   $("#morebox").hidden = !S.more.length;
   $("#more").append(...S.more.map(m => el("li", {},
     el("h3", {}, m.url ? el("a", { href: m.url, textContent: m.title }) : m.title),
@@ -67,6 +68,14 @@
   if (S.photo && S.photo.image) $("#aboutcopy").before(
     el("img", { className: "me", src: S.photo.image, alt: S.photo.alt || "", loading: "lazy", width: 880, height: 1100 }));
   $("#aboutcopy").append(...S.about.map(t => el("p", { textContent: t })));
+
+  const fresh = S.newVideos || {}, newest = fresh.videos || [];
+  $("#new").hidden = !newest.length;
+  $("#t-new").textContent = fresh.title || "";
+  $("#newtext").append(el("p", { textContent: fresh.text || "" }),
+    el("p", { className: "made", textContent: fresh.date || "" }));
+  const channel = out(fresh.link); if (channel) $("#newtext").append(channel);
+  $("#newlist").append(...newest.map(video));
 
   const next = S.next || {};
   $("#next").hidden = !next.title;
