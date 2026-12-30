@@ -266,8 +266,11 @@ section.more,.ctf,.toolkit,.about,.certs,.fresh,.next,.contact{padding:clamp(80p
   .me{flex:none;width:min(400px,100%)}
   #aboutcopy{flex:none;margin:0}
 }
+@media(max-width:430px){
+  nav a{font-size:14px;padding:12px 5px}
+}
 @media(max-width:374px){
-  nav a{font-size:14px;padding:12px 6px}
+  nav a{font-size:13px;padding:12px 4px}
   .benchinfo dl{gap:8px 7px}.benchinfo dl div{column-gap:5px}
 }
 @media(max-height:480px) and (orientation:landscape){

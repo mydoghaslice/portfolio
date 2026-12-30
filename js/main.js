@@ -70,7 +70,6 @@
   $("#aboutcopy").append(...S.about.map(t => el("p", { textContent: t })));
 
   const fresh = S.newVideos || {}, newest = fresh.videos || [];
-  $("#new").hidden = !newest.length;
   $("#t-new").textContent = fresh.title || "";
   $("#newtext").append(el("p", { textContent: fresh.text || "" }),
     el("p", { className: "made", textContent: fresh.date || "" }));
@@ -93,6 +92,7 @@
     document.querySelectorAll(`nav a[href="#${id}"]`).forEach(a => a.hidden = true);
   };
   if (!ctf.list.length) hide("writeups");
+  if (!newest.length) hide("new");
   if (S.certifications.length) $("#certlist").append(...S.certifications.map(c => el("li", {},
     el("h3", { textContent: c.name }), el("p", { className: "who", textContent: [c.issuer, c.date].filter(Boolean).join(", ") }),
     c.detail ? el("p", { textContent: c.detail }) : null,
