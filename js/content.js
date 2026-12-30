@@ -119,6 +119,21 @@ window.SITE = {
      { title: "...", made: "Python", text: "...", url: "https://..." }  (url is optional) */
   more: [],
 
+  /* CTF writeups. The homepage shows the title, text and link; ctf-writeups.html shows the list.
+     To add one: copy writeups/windows-jump.html, rename it, put your words in it,
+     then add a line at the top of this list. Empty the list to hide the section.
+     { title, platform, difficulty, date, text, url }  (text is optional) */
+  writeups: {
+    title: "CTF Writeups",
+    text: "Notes from the capture the flag rooms I've worked through: what I tried, what failed and what got me in.",
+    link: "Read the writeups",
+    list: [
+      { title: "Windows Jump", platform: "TryHackMe", difficulty: "Medium", date: "December 2026",
+        text: "From credentials left on a public SMB share to SYSTEM, one Windows account at a time.",
+        url: "writeups/windows-jump.html" }
+    ]
+  },
+
   toolkit: [
     { name: "Python", used: "Packet inspector, HASHID, HTTP header scanner, port scanner" },
     { name: "Java", used: "Computer Science II at Global Online Academy" }

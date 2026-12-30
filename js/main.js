@@ -77,6 +77,11 @@
   const channel = out(fresh.link); if (channel) $("#newtext").append(channel);
   $("#newlist").append(...newest.map(video));
 
+  const ctf = S.writeups || { list: [] };
+  $("#t-writeups").textContent = ctf.title || "";
+  $("#writeuptext").textContent = ctf.text || "";
+  $("#writeuplink").textContent = ctf.link || "";
+
   const next = S.next || {};
   $("#next").hidden = !next.title;
   $("#t-next").textContent = next.title || "";
@@ -87,6 +92,7 @@
     $("#" + id).hidden = true;
     document.querySelectorAll(`nav a[href="#${id}"]`).forEach(a => a.hidden = true);
   };
+  if (!ctf.list.length) hide("writeups");
   if (S.certifications.length) $("#certlist").append(...S.certifications.map(c => el("li", {},
     el("h3", { textContent: c.name }), el("p", { className: "who", textContent: [c.issuer, c.date].filter(Boolean).join(", ") }),
     c.detail ? el("p", { textContent: c.detail }) : null,

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTF Writeups | Ajay</title>
+<meta name="description" content="Ajay's capture the flag writeups: what was tried, what failed and what worked.">
+<meta property="og:title" content="CTF Writeups | Ajay">
+<meta property="og:description" content="Ajay's capture the flag writeups: what was tried, what failed and what worked.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ajaycarsan.me/ctf-writeups.html">
+<meta property="og:image" content="https://ajaycarsan.me/assets/img/share.png">
+<link rel="canonical" href="https://ajaycarsan.me/ctf-writeups.html">
+<meta name="theme-color" content="#eceefa">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* Same motion setting as the homepage. */
+(() => {
+  let on = false;
+  try { on = localStorage.getItem("motion") === "on"; } catch (e) {}
+  document.documentElement.classList.toggle("calm", matchMedia("(prefers-reduced-motion: reduce)").matches && !on);
+})();
+</script>
+</head>
+<body class="page">
+<nav aria-label="Main">
+  <a href="index.html">Home</a>
+  <a href="ctf-writeups.html" class="on" aria-current="page">CTF Writeups</a>
+</nav>
+
+<main>
+  <h1 id="title">CTF Writeups</h1>
+  <p class="lead" id="lead"></p>
+  <ul class="writeups" id="list"></ul>
+  <noscript><p><a href="writeups/windows-jump.html">Windows Jump</a></p></noscript>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/writeups.js"></script>
+</body>
+</html>
